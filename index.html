@@ -290,7 +290,8 @@ function act(f,m){
   else if(m.t==='settle'&&d){
     const bs=Object.keys(S.bets);
     if(!bs.length||bs.some(n=>!S.marks[n]))return;
-    bs.forEach(n=>{const k=S.marks[n];pay(n,k.r,k.x,S.bets[n],f)});
+    const ord=n=>({l:0,d:1,w:2})[S.marks[n].r];
+    bs.sort((x,y)=>ord(x)-ord(y)).forEach(n=>{const k=S.marks[n];pay(n,k.r,k.x,S.bets[n],f)});
     S.bets={};S.marks={};S.rn++;S.rr++;
     if(S.rr>=S.roundLen)newDealer()}
   else if(m.t==='edit'&&okx(m)){
