@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b0c10">
+<title>Card Tokens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Noto+Sans+Myanmar:wght@400;700&family=Rye&display=swap">
+<style>
+:root{--wall:#2b0c10;--wood:#5a3216;--wood2:#3a200d;--gold:#f5b82e;--gold2:#b8800f;--felt:#14854f;--felt2:#0a5636;--red:#c8321f;--red2:#8f1f12;--cream:#fff3d6;--ink:#3a200d;--mut:#7a5a3a;--pos:#0f7a46;--neg:#b3261e;--f:Nunito,'Noto Sans Myanmar',system-ui,sans-serif;--fh:Rye,'Noto Sans Myanmar',serif}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font:600 15px/1.45 var(--f);color:var(--cream);background:var(--wall) repeating-linear-gradient(90deg,transparent 0 38px,rgba(245,184,46,.07) 38px 40px);min-height:100vh}
+body.my{line-height:1.8}
+body.my h1,body.my h2,body.my h3,body.my .rm,body.my .mid .rt{font-family:'Noto Sans Myanmar',sans-serif;font-weight:700}
+main{max-width:640px;margin:0 auto;padding:14px 12px 40px}
+h1,h2,h3{font-family:var(--fh);font-weight:400;margin:0}
+.lang{display:flex;justify-content:flex-end;gap:6px;margin:0 0 10px}
+
+.marquee{text-align:center;border:6px dotted var(--gold);border-radius:18px;background:#4a1018;padding:12px 10px;margin:0 0 18px;box-shadow:0 0 0 4px var(--wood),0 6px 0 4px var(--wood2)}
+.marquee h1{font-size:34px;color:var(--gold);text-shadow:0 3px 0 var(--red2);line-height:1.1}
+body.my .marquee h1{font-size:28px;line-height:1.5}
+.marquee .s{color:var(--cream);font-size:13px;margin-top:4px}
+.marquee .rm{font:400 28px var(--fh);color:var(--gold);text-shadow:0 3px 0 var(--red2)}
+body.my .marquee .rm{font-size:24px}
+.marquee .who{margin:6px 0 2px}
+.marquee .sub{font-size:13px;opacity:.85}
+@media(prefers-reduced-motion:no-preference){.marquee{animation:bulbs 1.4s steps(1) infinite}}
+@keyframes bulbs{50%{border-color:#ffe08a}}
+
+.fan{position:relative;height:118px;width:100%;margin:0 0 6px}
+.pc{position:absolute;left:50%;bottom:0;width:66px;height:94px;margin-left:-33px;background:#fffdf5;color:#1d1d1d;border:3px solid var(--wood2);border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 130%;transform:rotate(var(--r));box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pc b{font:400 24px Rye,serif;line-height:1}.pc i{font-style:normal;font-size:30px;line-height:1.1}
+.pc.r{color:var(--red)}
+.c1{--r:-26deg}.c2{--r:-9deg}.c3{--r:9deg}.c4{--r:26deg}
+@media(prefers-reduced-motion:no-preference){.pc{animation:fan .8s cubic-bezier(.2,1.5,.4,1) both}.c2{animation-delay:.08s}.c3{animation-delay:.16s}.c4{animation-delay:.24s}}
+@keyframes fan{from{transform:rotate(0)}}
+
+.panel{background:var(--cream);color:var(--ink);border:4px solid var(--wood);border-radius:14px;box-shadow:0 0 0 3px var(--gold),0 8px 0 3px var(--wood2);margin:0 0 24px;overflow:hidden}
+.panel>h3{padding:8px 14px;background:var(--wood);color:var(--gold);font-size:20px;letter-spacing:.5px}
+body.my .panel>h3{font-size:17px;letter-spacing:0}
+.in{padding:12px 14px}
+.mu{color:var(--mut);font-size:13px}
+.panel .in>div+div{margin-top:2px}
+
+input,select{font:700 16px var(--f);padding:9px 11px;border:3px solid var(--wood);border-radius:10px;background:#fffaf0;color:var(--ink);min-width:0}
+input[type=file]{font-size:13px;padding:6px;border-width:2px}
+button{font:800 15px var(--f);padding:9px 16px;border:0;border-bottom:4px solid var(--red2);border-radius:10px;background:var(--red);color:#fff;cursor:pointer;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+button:active{transform:translateY(2px);border-bottom-width:2px}
+button.t{background:#1f9d5c;border-bottom-color:#126b3d}
+button.y{background:var(--gold);border-bottom-color:var(--gold2);color:var(--ink);text-shadow:none}
+button.g{background:#e8d9b5;border-bottom-color:#b9a371;color:var(--ink);text-shadow:none}
+button.s{padding:5px 11px;font-size:13px;border-bottom-width:3px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
+.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
+.row input{flex:1}
+.b{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:800;background:var(--gold);color:var(--ink)}
+.b.p{background:var(--red);color:#fff}
+.qr{max-width:240px;width:100%;border-radius:10px;border:4px solid var(--wood);display:block;margin:6px 0}
+
+#land input{display:block;width:100%;margin:0 0 10px}
+#land .row{margin-top:2px}
+
+.felt{position:relative;width:100%;aspect-ratio:1/1;margin:0 auto 4px}
+.felt:before{content:"";position:absolute;inset:11% 4%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,var(--felt),var(--felt2));border:10px solid var(--wood);box-shadow:0 0 0 3px var(--gold),inset 0 0 0 3px rgba(255,255,255,.18),0 8px 0 3px var(--wood2)}
+.mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;width:34%;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.mid .rt{font:400 22px var(--fh);color:var(--gold)}
+body.my .mid .rt{font-size:18px}
+.mid .sm{font-size:12px;opacity:.95;line-height:1.35}
+.seat{position:absolute;transform:translate(-50%,-50%);width:78px;text-align:center}
+.av{position:relative;width:46px;height:46px;margin:0 auto;border-radius:50%;background:#ffe9b0;border:3px solid var(--wood);font-size:26px;line-height:40px}
+.seat.dealer .av{border-color:var(--gold);box-shadow:0 0 0 3px var(--red),0 0 14px 4px rgba(245,184,46,.9)}
+.db{position:absolute;right:-9px;bottom:-5px;width:21px;height:21px;border-radius:50%;background:#fff;color:var(--red);border:2px solid var(--red);font:900 11px/17px sans-serif}
+.nm{margin-top:3px;padding:1px 5px;border-radius:6px;background:var(--wood);color:#fff;font:800 12px/1.4 var(--f);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat.me .nm{background:var(--gold);color:var(--ink)}
+.tk{font:800 12px/1.3 var(--f);color:var(--gold);text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.net{font:800 12px/1.2 var(--f);text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.net.pos{color:#8dffb8}.net.neg{color:#ffa595}
+.bchip{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--red);border:3px dashed #fff;color:#fff;font:800 12px/30px var(--f);text-align:center;box-shadow:0 3px 0 var(--red2)}
+
+table{width:100%;border-collapse:collapse}
+th{font-weight:800;color:var(--wood);font-size:13px}
+td,th{padding:6px 4px;text-align:left;border-bottom:2px solid #ead9ad;vertical-align:top;font-size:14px}
+tr:nth-child(even) td{background:rgba(90,50,22,.05)}
+.pos{color:var(--pos);font-weight:800}.neg{color:var(--neg);font-weight:800}.rv{text-decoration:line-through;opacity:.5}
+</style>
+</head>
+<body>
+<main>
+<div class="lang"><button class="s g" id="l-en" onclick="setLang('en')">English</button><button class="s g" id="l-my" onclick="setLang('my')">မြန်မာ</button></div>
+
+<div id="land">
+  <div class="marquee"><h1 data-i18n="title">Card Tokens</h1><div class="s" data-i18n="sub"></div></div>
+  <div class="fan" aria-hidden="true"><div class="pc c1"><b>A</b><i>&#9824;</i></div><div class="pc c2 r"><b>K</b><i>&#9829;</i></div><div class="pc c3"><b>Q</b><i>&#9827;</i></div><div class="pc c4 r"><b>J</b><i>&#9830;</i></div></div>
+  <div class="panel"><h3 data-i18n="seat"></h3><div class="in">
+    <p class="mu" style="margin-top:0" data-i18n="intro"></p>
+    <input id="nick" data-ph="nick" maxlength="16" autocomplete="off">
+    <input id="rc" data-ph="rc" maxlength="5" autocomplete="off" style="text-transform:uppercase">
+    <div class="row"><button class="y" onclick="doCreate()" data-i18n="create"></button><button onclick="doJoin()" data-i18n="join"></button></div>
+    <div id="resume"></div>
+  </div></div>
+</div>
+
+<div id="room" hidden>
+  <div class="marquee" id="hdr"></div>
+
+  <div class="panel"><h3 data-i18n="table"></h3><div class="in">
+    <div id="tbl"></div>
+    <div id="bankrow" hidden>
+      <div class="row"><span id="banknow" style="flex:1;font-weight:800"></span></div>
+      <div class="row"><input id="bankin" type="number" min="0" data-ph="bankph"><button class="y" onclick="setBank()" data-i18n="setbank"></button><button class="g s" onclick="send({t:'bank',auto:1})" data-i18n="allin"></button></div>
+      <div class="mu" data-i18n="bankhelp"></div>
+    </div>
+    <div id="ctrl"></div>
+    <div id="betrow"><div class="row"><input id="bet" type="number" min="0" data-ph="betph"><button class="t" onclick="bet()" data-i18n="placebet"></button></div><div id="mybet" class="mu"></div></div>
+  </div></div>
+
+  <div class="panel"><h3 data-i18n="bankT"></h3><div class="in">
+    <div id="qrbox"></div>
+    <div class="row"><input id="buy" type="number" min="1" data-ph="buyph" oninput="updThb()"><button class="y" onclick="buy()" data-i18n="reqtok"></button></div>
+    <div id="thb" class="mu"></div>
+    <div class="row"><input id="cash" type="number" min="1" data-ph="cashph"><button class="g" onclick="cash()" data-i18n="cashout"></button></div>
+    <div id="mine"></div>
+  </div></div>
+
+  <div class="panel" id="hostp" hidden><h3 data-i18n="hostdesk"></h3><div class="in">
+    <div id="reqs"></div>
+    <div class="row"><label class="mu" data-i18n="qrlabel"></label><input id="qrf" type="file" accept="image/*" onchange="qrUp(this.files[0])"></div>
+    <div class="row"><label class="mu" data-i18n="ratelabel"></label><input id="rate" type="number" min="1"><label class="mu" data-i18n="lenlabel"></label><input id="len" type="number" min="1"><button class="g" onclick="cfg()" data-i18n="save"></button></div>
+    <button class="g" onclick="send({t:'pass'})" data-i18n="pass"></button>
+  </div></div>
+
+  <div class="panel"><h3 data-i18n="log"></h3><div class="in">
+    <div id="log"></div>
+    <div class="row"><button class="g s" onclick="csv()" data-i18n="csv"></button></div>
+  </div></div>
+</div>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const TX={
+en:{title:'Card Tokens',sub:'Bank, bets and dealer rotation for your game night',seat:'Take a seat',intro:'One person creates a room and runs the bank. Everyone else joins with the 5-character room code.',nick:'Nickname',rc:'Room code (to join)',create:'Create room',join:'Join room',resume:'Resume your room {0} as host',
+table:'The table',legend:'Chips show each bet. The +/- under a name is the last settled round.',betph:'Your bet (tokens)',placebet:'Place bet',yourbet:'Your bet: {0} tokens',
+bankT:'The bank',noqr:'The host has not uploaded a bank QR yet.',buyph:'Tokens to buy',reqtok:'Request tokens',thb:'Pay {0} THB to the QR above, then the host approves your tokens.',cashph:'Tokens to cash out',cashout:'Cash out',waitbuy:'Waiting for host: buy {0} tokens',waitcash:'Waiting for host: cash out {0} tokens',
+hostdesk:'Host desk',qrlabel:'Bank QR screenshot',ratelabel:'THB per token',lenlabel:'Rounds per dealer',save:'Save',pass:'Pass dealer to next player',noreq:'No pending requests.',wantsbuy:'{0} wants to buy {1} tokens ({2} THB)',wantscash:'{0} wants to cash out {1} tokens ({2} THB)',recv:'Payment received',paidthem:'I paid them',reject:'Reject',
+log:'Payment log',csv:'Download log (CSV)',th_time:'Time',th_rd:'Rd',th_event:'Event',th_tokens:'Tokens',
+tokens:'tokens',dealer:'Dealer',hostbank:'Host and bank',share:'Share code {0} with friends. 1 token = {1} THB.',room:'Room {0}',
+round:'Round {0}',pot:'Pot {0}',bankn:'Bank {0}',turn:'Dealer turn {0} of {1}',
+dealerbet:'You are the dealer. Pick a multiplier, then mark each result.',dealerwait:'You are the dealer. Waiting for players to place bets.',betof:'{0}, bet {1}',win:'Wins',lose:'Loses',draw:'Draw',settle:'Settle round',
+bankrow:'Your bank: {0} of your {1} tokens',bankph:'Bank limit',setbank:'Set bank',allin:'Use all my tokens',bankhelp:'The tokens you put in the bank for your dealer turn. You cannot pay out more than the bank holds.',
+ev_result:'{0}: {1} x{2} on bet {3}, dealer {4}',r_w:'won',r_l:'lost',r_d:'draw',ev_buyin:'Buy-in: {0}',ev_cashout:'Cash-out: {0}',ev_reversal:'Reversal: {0}',corrected:'corrected by {0}',
+n_capBank:'capped: bank limit',n_capPlayer:'capped: player balance',n_thbIn:'{0} THB received',n_thbOut:'{0} THB paid back',n_revBy:'reversed by {0}',
+e_nick:'Enter a nickname first.',e_code5:'Enter the 5-character room code.',e_restore:'Could not restore that room.',e_inuse:'This room is already open in another tab or device.',e_conn:'Connection error: {0}',e_room:'Room not found. Check the code, and make sure the host has the room open.',e_disc:'Disconnected from the host. Reload and join again with the same nickname.',e_taken:'That nickname is already taken in this room.',e_nonick:'Enter a nickname.',
+p_res:'Corrected result for this player: w = player wins, l = player loses, d = draw',p_x:'Multiplier: 1, 2, 3 or 5',edit:'Edit'},
+my:{title:'ကတ်တိုကင်',sub:'ညကစားပွဲအတွက် ဘဏ်၊ လောင်းကြေးနှင့် ဒီလာအလှည့်ကျစနစ်',seat:'ထိုင်ရန်',intro:'တစ်ဦးက အခန်းဖွင့်ပြီး ဘဏ်ကိုင်မည်။ ကျန်သူများက အက္ခရာ ၅ လုံးပါ အခန်းကုဒ်ဖြင့် ဝင်ပါ။',nick:'နာမည်ပြောင်',rc:'အခန်းကုဒ် (ဝင်ရန်)',create:'အခန်းဖွင့်မည်',join:'အခန်းဝင်မည်',resume:'သင့်အခန်း {0} ကို အိမ်ရှင်အဖြစ် ပြန်ဖွင့်မည်',
+table:'ကစားပွဲစားပွဲ',legend:'ဒင်္ဂါးပြားများသည် လောင်းကြေးတစ်ခုချင်းကို ပြသည်။ နာမည်အောက်ရှိ +/- သည် နောက်ဆုံးရှင်းပြီးသော ပွဲစဉ်ရလဒ်ဖြစ်သည်။',betph:'သင့်လောင်းကြေး (တိုကင်)',placebet:'လောင်းမည်',yourbet:'သင့်လောင်းကြေး - တိုကင် {0}',
+bankT:'ဘဏ်',noqr:'အိမ်ရှင်က ဘဏ် QR မတင်ရသေးပါ။',buyph:'ဝယ်မည့်တိုကင်',reqtok:'တိုကင်တောင်းမည်',thb:'အထက်ပါ QR သို့ {0} ဘတ်ပေးချေပါ၊ ထို့နောက် အိမ်ရှင်က သင့်တိုကင်ကို အတည်ပြုပါမည်။',cashph:'ငွေထုတ်မည့်တိုကင်',cashout:'ငွေထုတ်မည်',waitbuy:'အိမ်ရှင်ကို စောင့်နေသည် - တိုကင် {0} ဝယ်ရန်',waitcash:'အိမ်ရှင်ကို စောင့်နေသည် - တိုကင် {0} ထုတ်ရန်',
+hostdesk:'အိမ်ရှင်စားပွဲ',qrlabel:'ဘဏ် QR ဓာတ်ပုံ',ratelabel:'တိုကင်တစ်ခုလျှင် ဘတ်',lenlabel:'ဒီလာတစ်ဦးလျှင် ပွဲစဉ်အရေအတွက်',save:'သိမ်းမည်',pass:'နောက်ကစားသမားကို ဒီလာပေးမည်',noreq:'စောင့်ဆိုင်းနေသော တောင်းဆိုမှု မရှိပါ။',wantsbuy:'{0} က တိုကင် {1} ဝယ်လိုသည် ({2} ဘတ်)',wantscash:'{0} က တိုကင် {1} ထုတ်လိုသည် ({2} ဘတ်)',recv:'ငွေလက်ခံရရှိပြီ',paidthem:'ငွေပေးပြီးပြီ',reject:'ငြင်းပယ်မည်',
+log:'ငွေပေးချေမှုမှတ်တမ်း',csv:'မှတ်တမ်းကို CSV ဖြင့် ဒေါင်းလုဒ်လုပ်မည်',th_time:'အချိန်',th_rd:'ပွဲ',th_event:'အဖြစ်အပျက်',th_tokens:'တိုကင်',
+tokens:'တိုကင်',dealer:'ဒီလာ',hostbank:'အိမ်ရှင်နှင့်ဘဏ်',share:'အခန်းကုဒ် {0} ကို သူငယ်ချင်းများအား မျှဝေပါ။ တိုကင် ၁ ခု = {1} ဘတ်။',room:'အခန်း {0}',
+round:'ပွဲစဉ် {0}',pot:'စုစုပေါင်း {0}',bankn:'ဘဏ် {0}',turn:'ဒီလာအလှည့် {0}/{1}',
+dealerbet:'သင်သည် ဒီလာဖြစ်သည်။ အဆကို ရွေးပြီး ရလဒ်တစ်ခုချင်းကို မှတ်ပါ။',dealerwait:'သင်သည် ဒီလာဖြစ်သည်။ ကစားသမားများ လောင်းကြေးထည့်ရန် စောင့်နေသည်။',betof:'{0}၊ လောင်းကြေး {1}',win:'နိုင်',lose:'ရှုံး',draw:'သရေ',settle:'ပွဲစဉ်ရှင်းမည်',
+bankrow:'သင့်ဘဏ် - သင့်တိုကင် {1} အနက် {0}',bankph:'ဘဏ်ကန့်သတ်ချက်',setbank:'ဘဏ်သတ်မှတ်မည်',allin:'တိုကင်အားလုံးထည့်မည်',bankhelp:'သင့်ဒီလာအလှည့်အတွက် ဘဏ်ထဲထည့်သည့်တိုကင်ဖြစ်သည်။ ဘဏ်တွင်ရှိသည်ထက် ပိုမပေးနိုင်ပါ။',
+ev_result:'{0} - {1} (အဆ {2}) လောင်းကြေး {3}၊ ဒီလာ {4}',r_w:'နိုင်သည်',r_l:'ရှုံးသည်',r_d:'သရေ',ev_buyin:'ဝယ်ယူမှု - {0}',ev_cashout:'ငွေထုတ်မှု - {0}',ev_reversal:'ပြန်ရုပ်သိမ်းမှု - {0}',corrected:'{0} က ပြင်ဆင်သည်',
+n_capBank:'ဘဏ်ကန့်သတ်ချက်အရ လျှော့ပေးသည်',n_capPlayer:'ကစားသမားလက်ကျန်အရ လျှော့ပေးသည်',n_thbIn:'{0} ဘတ် လက်ခံရရှိသည်',n_thbOut:'{0} ဘတ် ပြန်ပေးသည်',n_revBy:'{0} က ပြန်ရုပ်သိမ်းသည်',
+e_nick:'နာမည်ပြောင် အရင်ထည့်ပါ။',e_code5:'အက္ခရာ ၅ လုံးပါ အခန်းကုဒ်ကို ထည့်ပါ။',e_restore:'ထိုအခန်းကို ပြန်ယူ၍ မရပါ။',e_inuse:'ဤအခန်းကို အခြား tab သို့မဟုတ် စက်တွင် ဖွင့်ထားပြီးဖြစ်သည်။',e_conn:'ချိတ်ဆက်မှုအမှား - {0}',e_room:'အခန်းမတွေ့ပါ။ ကုဒ်ကိုစစ်ပါ၊ အိမ်ရှင်က အခန်းဖွင့်ထားကြောင်းလည်း သေချာပါစေ။',e_disc:'အိမ်ရှင်နှင့် ချိတ်ဆက်မှု ပြတ်သွားသည်။ စာမျက်နှာကို ပြန်ဖွင့်ပြီး နာမည်ပြောင်တူဖြင့် ပြန်ဝင်ပါ။',e_taken:'ဤနာမည်ပြောင်ကို အခန်းထဲတွင် အသုံးပြုပြီးဖြစ်သည်။',e_nonick:'နာမည်ပြောင်ထည့်ပါ။',
+p_res:'ဤကစားသမားအတွက် ပြင်ဆင်သော ရလဒ် - w = ကစားသမားနိုင်၊ l = ကစားသမားရှုံး၊ d = သရေ',p_x:'အဆ - 1, 2, 3 သို့မဟုတ် 5 ဟု ရိုက်ပါ',edit:'ပြင်မည်'}
+};
+let LANG='en';
+try{LANG=localStorage.getItem('ct_lang')||((navigator.language||'').toLowerCase().startsWith('my')?'my':'en')}catch(e){}
+const t=(k,...a)=>{const s=(TX[LANG]&&TX[LANG][k])||TX.en[k]||k;return s.replace(/\{(\d)\}/g,(m,i)=>a[i]!==undefined?a[i]:'')};
+
+let S=null,me='',isHost=false,peer=null,hostConn=null,conns={},keys={},qr='',code='',built=false,RES=[];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const rcode=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
+const P=n=>S.players.find(p=>p.n===n);
+const dealer=()=>S.players[S.di%S.players.length].n;
+const okx=m=>/^[wld]$/.test(m.r)&&[1,2,3,5].includes(+m.x);
+const AV=['🤠','😎','🥸','🤑','😈','🧐','🤡','👻','🦊','🐻','🦁','🐯'];
+const avOf=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return AV[h%AV.length]};
+
+/* ---------- language ---------- */
+function setLang(l){LANG=l;try{localStorage.setItem('ct_lang',l)}catch(e){}applyLang()}
+function applyLang(){
+  document.documentElement.lang=LANG==='my'?'my':'en';
+  document.body.classList.toggle('my',LANG==='my');
+  document.title=t('title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n)});
+  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph)});
+  $('l-en').className='s '+(LANG==='en'?'y':'g');$('l-my').className='s '+(LANG==='my'?'y':'g');
+  buildResume();
+  if(S&&built)render();
+}
+function buildResume(){$('resume').innerHTML=RES.map(c=>`<div class="row"><button class="g" onclick="resume('${c}')">${esc(t('resume',c))}</button></div>`).join('')}
+
+/* ---------- landing ---------- */
+function nick(){const v=$('nick').value.trim().slice(0,16);if(!v)alert(t('e_nick'));return v}
+function doCreate(){const n=nick();if(n)startHost(rcode(),n,null)}
+function doJoin(){const n=nick(),c=$('rc').value.trim().toUpperCase();if(!n)return;if(c.length!==5)return alert(t('e_code5'));
+  try{localStorage.setItem('ct_last',JSON.stringify({n,c}))}catch(e){}
+  join(c,n)}
+(function init(){
+  try{const l=JSON.parse(localStorage.getItem('ct_last')||'null');if(l){$('nick').value=l.n;$('rc').value=l.c}}catch(e){}
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ct_host_'))RES.push(k.slice(8))}}catch(e){}
+  applyLang();
+})();
+function resume(c){try{const sv=JSON.parse(localStorage.getItem('ct_host_'+c));startHost(c,sv.me,sv)}catch(e){alert(t('e_restore'))}}
+
+/* ---------- host ---------- */
+function startHost(c,name,saved){
+  code=c;isHost=true;me=name;
+  if(saved){S=saved.S;keys=saved.keys||{};qr=saved.qr||'';if(S.bank===undefined){S.bank=0;S.bset=false}}
+  else{S={code:c,host:name,rate:10,roundLen:5,players:[{n:name,b:0}],di:0,rr:0,rn:1,bank:0,bset:false,bets:{},marks:{},reqs:[],log:[]}}
+  fixBank();
+  peer=new Peer('ctoken-'+c);
+  peer.on('open',()=>{enter();bcast()});
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'&&!saved){peer.destroy();startHost(rcode(),name,null)}
+    else alert(e.type==='unavailable-id'?t('e_inuse'):t('e_conn',e.type))});
+  peer.on('connection',cn=>{
+    cn.on('data',m=>onMsg(cn,m));
+    cn.on('close',()=>{if(cn.nm&&conns[cn.nm]===cn)delete conns[cn.nm]})});
+}
+function save(){if(!isHost)return;try{localStorage.setItem('ct_host_'+code,JSON.stringify({S,keys,qr,me}))}catch(e){}}
+function bcast(){save();render();for(const n in conns)if(conns[n].open)conns[n].send({t:'state',s:S})}
+function onMsg(cn,m){
+  if(m.t==='join'){
+    const n=String(m.name||'').trim().slice(0,16);
+    if(!n)return cn.send({t:'err',c:'e_nonick'});
+    const p=S.players.find(x=>x.n.toLowerCase()===n.toLowerCase());
+    if(p&&keys[p.n]!==m.key)return cn.send({t:'err',c:'e_taken'});
+    if(!p){S.players.push({n,b:0});keys[n]=m.key}
+    cn.nm=p?p.n:n;conns[cn.nm]=cn;
+    cn.send({t:'ok',name:cn.nm});cn.send({t:'qr',img:qr});bcast();
+  }else if(cn.nm)act(cn.nm,m);
+}
+function lg(o){S.log.unshift(Object.assign({id:uid(),ts:Date.now(),r:S.rn},o))}
+function mv(n,d){P(n).b+=d}
+function fixBank(){const b=P(dealer()).b;if(!S.bset)S.bank=b;else S.bank=Math.max(0,Math.min(S.bank,b))}
+function newDealer(){S.di=(S.di+1)%S.players.length;S.rr=0;S.bset=false}
+function pay(n,res,x,bet,dl,extra){
+  const cur=dl===dealer();
+  let d=res==='w'?bet*x:res==='l'?-bet*x:0,note='';
+  const cap=cur?Math.min(S.bank,P(dl).b):P(dl).b;
+  if(d>0&&d>cap){d=cap;note='capBank'}
+  if(d<0&&-d>P(n).b){d=-P(n).b;note='capPlayer'}
+  mv(n,d);mv(dl,-d);
+  if(cur)S.bank-=d;
+  lg(Object.assign({ty:'result',who:n,dl,res,x,bet,d,note},extra))
+}
+function act(f,m){
+  const h=f===S.host,d=dealer()===f;
+  if(m.t==='buy'){const k=+m.tok;if(Number.isInteger(k)&&k>0)S.reqs.push({id:uid(),n:f,ty:'buy',tok:k})}
+  else if(m.t==='cash'){const k=+m.tok;if(Number.isInteger(k)&&k>0&&k<=P(f).b)S.reqs.push({id:uid(),n:f,ty:'cash',tok:k})}
+  else if(m.t==='req'&&h){
+    const i=S.reqs.findIndex(r=>r.id===m.id);if(i<0)return;
+    const r=S.reqs.splice(i,1)[0];
+    if(m.ok){
+      if(r.ty==='buy'){mv(r.n,r.tok);lg({ty:'buyin',who:r.n,d:r.tok,note:'thbIn',nv:r.tok*S.rate})}
+      else if(r.tok<=P(r.n).b){mv(r.n,-r.tok);lg({ty:'cashout',who:r.n,d:-r.tok,note:'thbOut',nv:r.tok*S.rate})}
+    }}
+  else if(m.t==='bank'&&d&&!Object.keys(S.marks).length){
+    if(m.auto)S.bset=false;
+    else{const v=Math.floor(+m.amt);if(v>=0&&v<=P(f).b){S.bank=v;S.bset=true}}}
+  else if(m.t==='bet'&&!d){
+    const k=Math.floor(+m.amt);
+    if(!Object.keys(S.marks).length&&k>=0&&k<=P(f).b){if(k)S.bets[f]=k;else delete S.bets[f]}}
+  else if(m.t==='mark'&&d&&S.bets[m.n]&&okx(m)){S.marks[m.n]={r:m.r,x:+m.x}}
+  else if(m.t==='settle'&&d){
+    const bs=Object.keys(S.bets);
+    if(!bs.length||bs.some(n=>!S.marks[n]))return;
+    bs.forEach(n=>{const k=S.marks[n];pay(n,k.r,k.x,S.bets[n],f)});
+    S.bets={};S.marks={};S.rn++;S.rr++;
+    if(S.rr>=S.roundLen)newDealer()}
+  else if(m.t==='edit'&&okx(m)){
+    const e=S.log.find(x=>x.id===m.id);
+    if(!e||e.ty!=='result'||e.rev||!(h||e.dl===f))return;
+    mv(e.who,-e.d);mv(e.dl,e.d);if(e.dl===dealer())S.bank+=e.d;e.rev=true;
+    lg({ty:'reversal',who:e.who,dl:e.dl,d:-e.d,ref:e.id,note:'revBy',nv:f});
+    pay(e.who,m.r,+m.x,e.bet,e.dl,{fix:f})}
+  else if(m.t==='cfg'&&h){S.rate=Math.max(1,Math.floor(+m.rate)||S.rate);S.roundLen=Math.max(1,Math.floor(+m.len)||S.roundLen)}
+  else if(m.t==='pass'&&h){newDealer();S.bets={};S.marks={}}
+  else if(m.t==='qr'&&h&&typeof m.img==='string'){qr=m.img;for(const n in conns)if(conns[n].open)conns[n].send({t:'qr',img:qr})}
+  fixBank();
+  bcast();
+}
+
+/* ---------- player ---------- */
+function join(c,name){
+  code=c;me=name;isHost=false;
+  const kk='ct_key_'+c+'_'+name;let key=null;
+  try{key=localStorage.getItem(kk);if(!key){key=uid()+uid();localStorage.setItem(kk,key)}}catch(e){key=uid()+uid()}
+  peer=new Peer();
+  peer.on('open',()=>{
+    hostConn=peer.connect('ctoken-'+c,{reliable:true});
+    hostConn.on('open',()=>hostConn.send({t:'join',name,key}));
+    hostConn.on('data',m=>{
+      if(m.t==='state'){S=m.s;enter();render()}
+      else if(m.t==='qr'){qr=m.img;render()}
+      else if(m.t==='ok'){me=m.name}
+      else if(m.t==='err'){alert(t(m.c));location.reload()}});
+    hostConn.on('close',()=>{alert(t('e_disc'))})});
+  peer.on('error',e=>alert(e.type==='peer-unavailable'?t('e_room'):t('e_conn',e.type)));
+}
+function send(m){if(isHost)act(me,m);else if(hostConn&&hostConn.open)hostConn.send(m)}
+
+/* ---------- UI actions ---------- */
+function buy(){const k=Math.floor(+$('buy').value);if(k>0)send({t:'buy',tok:k});$('buy').value='';updThb()}
+function cash(){const k=Math.floor(+$('cash').value);if(k>0)send({t:'cash',tok:k});$('cash').value=''}
+function bet(){send({t:'bet',amt:$('bet').value||0})}
+function setBank(){send({t:'bank',amt:$('bankin').value||0});$('bankin').value=''}
+function cfg(){send({t:'cfg',rate:$('rate').value,len:$('len').value})}
+function mk(i,r){const n=S.players[i].n,k=S.marks[n];r=r||(k&&k.r);if(!r)return;send({t:'mark',n,r,x:+$('x'+i).value})}
+function ed(id){
+  const r=prompt(t('p_res'));
+  if(!r||!/^[wld]$/i.test(r.trim()))return;
+  const x=prompt(t('p_x'),'1');
+  if(![1,2,3,5].includes(+x))return;
+  send({t:'edit',id,r:r.trim().toLowerCase(),x:+x})}
+function updThb(){const k=Math.floor(+$('buy').value);$('thb').textContent=(S&&k>0)?t('thb',k*S.rate):''}
+function qrUp(f){
+  if(!f)return;const r=new FileReader();
+  r.onload=()=>{const i=new Image();i.onload=()=>{
+    const k=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement('canvas');
+    c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);
+    c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+    send({t:'qr',img:c.toDataURL('image/jpeg',.85)})};i.src=r.result};
+  r.readAsDataURL(f)}
+function nt(e){return e.note?(TX.en['n_'+e.note]?t('n_'+e.note,e.nv):e.note):''}
+function csv(){
+  const rows=[['time','round','player','type','tokens','note']].concat(S.log.slice().reverse().map(e=>[new Date(e.ts).toISOString(),e.r,e.who,e.ty+(e.rev?' (reversed)':''),e.d,nt(e)+(e.dl?' dealer '+e.dl:'')+(e.fix?' fixed by '+e.fix:'')]));
+  const b=new Blob(['﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='card-token-log-'+S.code+'.csv';a.click()}
+
+/* ---------- render ---------- */
+function enter(){
+  if(built)return;built=true;
+  $('land').hidden=true;$('room').hidden=false;
+  $('rate').value=S.rate;$('len').value=S.roundLen}
+function render(){
+  if(!S||!built)return;
+  const p=P(me)||{b:0},dl=dealer(),isD=dl===me,marked=Object.keys(S.marks).length>0;
+  $('hdr').innerHTML=`<div class="rm">${esc(t('room',S.code))}</div><div class="who">${esc(me)} <span class="b">${p.b} ${t('tokens')}</span> ${isD?`<span class="b p">${t('dealer')}</span> `:''}${isHost?`<span class="b p">${t('hostbank')}</span>`:''}</div><div class="sub">${esc(t('share',S.code,S.rate))}</div>`;
+  $('qrbox').innerHTML=qr?`<img class="qr" src="${qr}" alt="QR">`:`<div class="mu">${t('noqr')}</div>`;
+  updThb();
+  $('mine').innerHTML=S.reqs.filter(r=>r.n===me).map(r=>`<div class="mu">${esc(t(r.ty==='buy'?'waitbuy':'waitcash',r.tok))}</div>`).join('');
+
+  const n=S.players.length,mi=Math.max(0,S.players.findIndex(q=>q.n===me)),last=S.rn-1;
+  const lr=S.log.filter(e=>e.ty==='result'&&e.r===last&&!e.rev);
+  const pot=Object.values(S.bets).reduce((a,b)=>a+b,0);
+  let tb='<div class="felt">',chips='';
+  S.players.forEach((q,i)=>{
+    const a=(90+(i-mi)*360/n)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    const net=lr.reduce((z,e)=>z+(e.who===q.n?e.d:0)+(e.dl===q.n?-e.d:0),0);
+    tb+=`<div class="seat${q.n===dl?' dealer':''}${q.n===me?' me':''}" style="left:${(50+40*c).toFixed(1)}%;top:${(50+36*s).toFixed(1)}%"><div class="av">${avOf(q.n)}${q.n===dl?'<span class="db">D</span>':''}</div><div class="nm">${esc(q.n)}</div><div class="tk">${q.b} ${t('tokens')}</div>${net?`<div class="net ${net>0?'pos':'neg'}">${net>0?'+':''}${net}</div>`:''}</div>`;
+    if(S.bets[q.n])chips+=`<div class="bchip" style="left:${(50+23*c).toFixed(1)}%;top:${(50+19*s).toFixed(1)}%">${S.bets[q.n]}</div>`});
+  tb+=chips+`<div class="mid"><div class="rt">${esc(t('round',S.rn))}</div><div class="sm">${esc(t('pot',pot))}</div><div class="sm">${esc(t('bankn',S.bank))}</div><div class="sm">${esc(t('turn',S.rr+1,S.roundLen))}</div></div></div>`;
+  $('tbl').innerHTML=tb+`<div class="mu">${t('legend')}</div>`;
+
+  $('bankrow').hidden=!(isD&&!marked);
+  $('banknow').textContent=t('bankrow',S.bank,p.b);
+
+  let c='';
+  if(isD){
+    const bs=S.players.filter(q=>S.bets[q.n]);
+    c=bs.length?`<div class="mu" style="margin-top:10px">${t('dealerbet')}</div>`+bs.map(q=>{
+      const i=S.players.indexOf(q),k=S.marks[q.n]||{};
+      return `<div class="row"><span style="flex:1;font-weight:800">${esc(t('betof',q.n,S.bets[q.n]))}</span><select id="x${i}" onchange="mk(${i},null)">${[1,2,3,5].map(x=>`<option value="${x}"${(k.x||1)==x?' selected':''}>x${x}</option>`).join('')}</select>${[['w','win'],['l','lose'],['d','draw']].map(a=>`<button class="s ${k.r===a[0]?'t':'g'}" onclick="mk(${i},'${a[0]}')">${t(a[1])}</button>`).join('')}</div>`}).join('')
+      +`<button class="t" onclick="send({t:'settle'})" ${bs.every(q=>S.marks[q.n])?'':'disabled'}>${t('settle')}</button>`
+      :`<div class="mu" style="margin-top:10px">${t('dealerwait')}</div>`}
+  $('ctrl').innerHTML=c;
+  $('betrow').hidden=isD;
+  $('mybet').textContent=S.bets[me]?t('yourbet',S.bets[me]):'';
+
+  $('hostp').hidden=!isHost;
+  if(isHost)$('reqs').innerHTML=S.reqs.length?S.reqs.map(r=>`<div class="row"><span style="flex:1">${esc(t(r.ty==='buy'?'wantsbuy':'wantscash',r.n,r.tok,r.tok*S.rate))}</span><button class="s t" onclick="send({t:'req',id:'${r.id}',ok:1})">${t(r.ty==='buy'?'recv':'paidthem')}</button><button class="s g" onclick="send({t:'req',id:'${r.id}',ok:0})">${t('reject')}</button></div>`).join(''):`<div class="mu">${t('noreq')}</div>`;
+
+  $('log').innerHTML=`<table><tr><th>${t('th_time')}<th>${t('th_rd')}<th>${t('th_event')}<th>${t('th_tokens')}</tr>`+S.log.slice(0,100).map(e=>{
+    const ev=e.ty==='result'?esc(t('ev_result',e.who,t('r_'+e.res),e.x,e.bet,e.dl)):esc(t('ev_'+e.ty,e.who));
+    const extra=[nt(e),e.fix?t('corrected',e.fix):''].filter(Boolean).map(esc).join(', ');
+    const can=e.ty==='result'&&!e.rev&&(isHost||e.dl===me);
+    return `<tr class="${e.rev?'rv':''}"><td>${new Date(e.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}<td>${e.r}<td>${ev}${extra?`<div class="mu">${extra}</div>`:''}${can?` <button class="s g" onclick="ed('${e.id}')">${t('edit')}</button>`:''}<td class="${e.d>0?'pos':e.d<0?'neg':''}">${e.d>0?'+':''}${e.d}</tr>`}).join('')+'</table>';
+}
+</script>
+</body>
+</html>
