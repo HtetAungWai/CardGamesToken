@@ -95,6 +95,15 @@ Every buy-in, result, reversal and cash-out is recorded with the time, the round
 - If the host reloads or closes the page, they can tap **Resume your room** on the landing page, on the same browser, to bring the room back.
 - Everyone needs an internet connection.
 
+## Troubleshooting: "Room not found"
+
+This message means the host's page isn't connected to the connection service right now.
+1. Look at the host's screen. The header should say **Room is open: friends can join with this code**. If it says "Reconnecting...", wait a few seconds.
+2. The host should keep the page open with the screen on. On a phone, switching to another app or locking the screen can disconnect the room. The app asks the phone to stay awake and reconnects by itself when you come back.
+3. Check that the code matches exactly. The code never contains the letters I or O or the digits 0 or 1.
+4. Make sure the host and the players opened the same, latest version of the page. Reload both pages after updating the files.
+5. If it still fails, running the host on a computer is the most reliable option.
+
 ## Things to know
 
 - The app can't see anyone's bank account. The host confirms payments by hand, so everyone is trusting the host.

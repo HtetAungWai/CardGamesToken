@@ -59,6 +59,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .b.p{background:var(--red);color:#fff}
 .qr{max-width:240px;width:100%;border-radius:10px;border:4px solid var(--wood);display:block;margin:6px 0}
 
+.how{margin:0;padding-left:22px}.how li{margin:0 0 9px}
 #land input{display:block;width:100%;margin:0 0 10px}
 #land .row{margin-top:2px}
 
@@ -100,6 +101,7 @@ tr:nth-child(even) td{background:rgba(90,50,22,.05)}
     <div class="row"><button class="y" onclick="doCreate()" data-i18n="create"></button><button onclick="doJoin()" data-i18n="join"></button></div>
     <div id="resume"></div>
   </div></div>
+  <div class="panel"><h3 data-i18n="h_title"></h3><div class="in"><ol class="how"><li data-i18n="h1"></li><li data-i18n="h2"></li><li data-i18n="h3"></li><li data-i18n="h4"></li><li data-i18n="h5"></li><li data-i18n="h6"></li><li data-i18n="h7"></li><li data-i18n="h8"></li><li data-i18n="h9"></li></ol></div></div>
 </div>
 
 <div id="room" hidden>
@@ -141,7 +143,7 @@ tr:nth-child(even) td{background:rgba(90,50,22,.05)}
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const TX={
-en:{title:'Card Tokens',sub:'Bank, bets and dealer rotation for your game night',seat:'Take a seat',intro:'One person creates a room and runs the bank. Everyone else joins with the 5-character room code.',nick:'Nickname',rc:'Room code (to join)',create:'Create room',join:'Join room',resume:'Resume your room {0} as host',
+en:{title:'Card Tokens',sub:'Bank, bets and dealer rotation for your game night',seat:'Take a seat',intro:'One person creates a room and runs the bank. Everyone else joins with the 5-character room code.',h_title:'How to play',h1:'One person taps Create room. They become the host and the bank, and get a 5-character room code to share.',h2:'Friends type a nickname and the room code, then tap Join room.',h3:'The host uploads a screenshot of their bank QR and sets how many THB one token costs.',h4:'Players buy tokens: tap Request tokens, pay the host through the QR, and wait for the host to approve.',h5:'The dealer chooses how many of their own tokens go into the bank. The dealer can never pay out more than the bank holds.',h6:'Players place their bets. You play the real cards, then the dealer picks a multiplier (x1, x2, x3 or x5), marks each player as Wins, Loses or Draw, and taps Settle round.',h7:'The dealer changes every few rounds (the host sets how many). A new dealer sets a new bank.',h8:'If a result was wrong, the dealer or the host taps Edit. Both the old and the corrected entry stay in the payment log.',h9:'To cash out, tap Cash out. The host pays you back in real money and confirms it.',nick:'Nickname',rc:'Room code (to join)',create:'Create room',join:'Join room',resume:'Resume your room {0} as host',
 table:'The table',legend:'Chips show each bet. The +/- under a name is the last settled round.',betph:'Your bet (tokens)',placebet:'Place bet',yourbet:'Your bet: {0} tokens',
 bankT:'The bank',noqr:'The host has not uploaded a bank QR yet.',buyph:'Tokens to buy',reqtok:'Request tokens',thb:'Pay {0} THB to the QR above, then the host approves your tokens.',cashph:'Tokens to cash out',cashout:'Cash out',waitbuy:'Waiting for host: buy {0} tokens',waitcash:'Waiting for host: cash out {0} tokens',
 hostdesk:'Host desk',qrlabel:'Bank QR screenshot',ratelabel:'THB per token',lenlabel:'Rounds per dealer',save:'Save',pass:'Pass dealer to next player',noreq:'No pending requests.',wantsbuy:'{0} wants to buy {1} tokens ({2} THB)',wantscash:'{0} wants to cash out {1} tokens ({2} THB)',recv:'Payment received',paidthem:'I paid them',reject:'Reject',
@@ -152,9 +154,9 @@ dealerbet:'You are the dealer. Pick a multiplier, then mark each result.',dealer
 bankrow:'Your bank: {0} of your {1} tokens',bankph:'Bank limit',setbank:'Set bank',allin:'Use all my tokens',bankhelp:'The tokens you put in the bank for your dealer turn. You cannot pay out more than the bank holds.',
 ev_result:'{0}: {1} x{2} on bet {3}, dealer {4}',r_w:'won',r_l:'lost',r_d:'draw',ev_buyin:'Buy-in: {0}',ev_cashout:'Cash-out: {0}',ev_reversal:'Reversal: {0}',corrected:'corrected by {0}',
 n_capBank:'capped: bank limit',n_capPlayer:'capped: player balance',n_thbIn:'{0} THB received',n_thbOut:'{0} THB paid back',n_revBy:'reversed by {0}',
-e_nick:'Enter a nickname first.',e_code5:'Enter the 5-character room code.',e_restore:'Could not restore that room.',e_inuse:'This room is already open in another tab or device.',e_conn:'Connection error: {0}',e_room:'Room not found. Check the code, and make sure the host has the room open.',e_disc:'Disconnected from the host. Reload and join again with the same nickname.',e_taken:'That nickname is already taken in this room.',e_nonick:'Enter a nickname.',
+e_nick:'Enter a nickname first.',e_code5:'Enter the 5-character room code.',e_restore:'Could not restore that room.',e_inuse:'This room is already open in another tab or device.',e_conn:'Connection error: {0}',e_room:'Room not found. Check the code, and make sure the host has this page open with the screen on.',online:'Room is open: friends can join with this code',offline:'Reconnecting... keep this page open',e_disc:'Disconnected from the host. Reload and join again with the same nickname.',e_taken:'That nickname is already taken in this room.',e_nonick:'Enter a nickname.',
 p_res:'Corrected result for this player: w = player wins, l = player loses, d = draw',p_x:'Multiplier: 1, 2, 3 or 5',edit:'Edit'},
-my:{title:'ကတ်တိုကင်',sub:'ညကစားပွဲအတွက် ဘဏ်၊ လောင်းကြေးနှင့် ဒီလာအလှည့်ကျစနစ်',seat:'ထိုင်ရန်',intro:'တစ်ဦးက အခန်းဖွင့်ပြီး ဘဏ်ကိုင်မည်။ ကျန်သူများက အက္ခရာ ၅ လုံးပါ အခန်းကုဒ်ဖြင့် ဝင်ပါ။',nick:'နာမည်ပြောင်',rc:'အခန်းကုဒ် (ဝင်ရန်)',create:'အခန်းဖွင့်မည်',join:'အခန်းဝင်မည်',resume:'သင့်အခန်း {0} ကို အိမ်ရှင်အဖြစ် ပြန်ဖွင့်မည်',
+my:{title:'ကတ်တိုကင်',sub:'ညကစားပွဲအတွက် ဘဏ်၊ လောင်းကြေးနှင့် ဒီလာအလှည့်ကျစနစ်',seat:'ထိုင်ရန်',intro:'တစ်ဦးက အခန်းဖွင့်ပြီး ဘဏ်ကိုင်မည်။ ကျန်သူများက အက္ခရာ ၅ လုံးပါ အခန်းကုဒ်ဖြင့် ဝင်ပါ။',h_title:'ကစားနည်း',h1:'တစ်ဦးက "အခန်းဖွင့်မည်" ကိုနှိပ်ပါ။ ထိုသူသည် အိမ်ရှင်နှင့် ဘဏ်ဖြစ်ပြီး မျှဝေရန် အက္ခရာ ၅ လုံးပါ အခန်းကုဒ်ကို ရရှိမည်။',h2:'သူငယ်ချင်းများက နာမည်ပြောင်နှင့် အခန်းကုဒ်ကို ရိုက်ထည့်ပြီး "အခန်းဝင်မည်" ကိုနှိပ်ပါ။',h3:'အိမ်ရှင်က ဘဏ် QR ဓာတ်ပုံတင်ပြီး တိုကင်တစ်ခု၏ ဘတ်ဈေးကို သတ်မှတ်ပါ။',h4:'ကစားသမားများက "တိုကင်တောင်းမည်" ကိုနှိပ်ပြီး QR ဖြင့် အိမ်ရှင်ထံ ငွေပေးချေကာ အိမ်ရှင်၏ အတည်ပြုချက်ကို စောင့်ပါ။',h5:'ဒီလာက ကိုယ်ပိုင်တိုကင် မည်မျှကို ဘဏ်ထဲထည့်မည်ကို ရွေးပါ။ ဘဏ်တွင်ရှိသည်ထက် ပိုမပေးနိုင်ပါ။',h6:'ကစားသမားများ လောင်းကြေးထည့်ပါ။ တကယ့်ကတ်ကို ကစားပြီးနောက် ဒီလာက အဆ (x1၊ x2၊ x3 သို့ x5) ကိုရွေးကာ ကစားသမားတစ်ဦးချင်းကို နိုင်/ရှုံး/သရေ မှတ်ပြီး "ပွဲစဉ်ရှင်းမည်" ကိုနှိပ်ပါ။',h7:'ဒီလာသည် ပွဲစဉ်အနည်းငယ်တိုင်း ပြောင်းသည် (အိမ်ရှင်က အရေအတွက်သတ်မှတ်သည်)။ ဒီလာအသစ်က ဘဏ်အသစ်သတ်မှတ်ရမည်။',h8:'ရလဒ်မှားခဲ့လျှင် ဒီလာ သို့မဟုတ် အိမ်ရှင်က "ပြင်မည်" ကိုနှိပ်ပါ။ မူလနှင့် ပြင်ထားသော မှတ်တမ်းနှစ်ခုလုံး ငွေပေးချေမှုမှတ်တမ်းတွင် ကျန်ရှိမည်။',h9:'"ငွေထုတ်မည်" ကိုနှိပ်ပါ။ အိမ်ရှင်က တကယ့်ငွေဖြင့် ပြန်ပေးပြီး အတည်ပြုမည်။',nick:'နာမည်ပြောင်',rc:'အခန်းကုဒ် (ဝင်ရန်)',create:'အခန်းဖွင့်မည်',join:'အခန်းဝင်မည်',resume:'သင့်အခန်း {0} ကို အိမ်ရှင်အဖြစ် ပြန်ဖွင့်မည်',
 table:'ကစားပွဲစားပွဲ',legend:'ဒင်္ဂါးပြားများသည် လောင်းကြေးတစ်ခုချင်းကို ပြသည်။ နာမည်အောက်ရှိ +/- သည် နောက်ဆုံးရှင်းပြီးသော ပွဲစဉ်ရလဒ်ဖြစ်သည်။',betph:'သင့်လောင်းကြေး (တိုကင်)',placebet:'လောင်းမည်',yourbet:'သင့်လောင်းကြေး - တိုကင် {0}',
 bankT:'ဘဏ်',noqr:'အိမ်ရှင်က ဘဏ် QR မတင်ရသေးပါ။',buyph:'ဝယ်မည့်တိုကင်',reqtok:'တိုကင်တောင်းမည်',thb:'အထက်ပါ QR သို့ {0} ဘတ်ပေးချေပါ၊ ထို့နောက် အိမ်ရှင်က သင့်တိုကင်ကို အတည်ပြုပါမည်။',cashph:'ငွေထုတ်မည့်တိုကင်',cashout:'ငွေထုတ်မည်',waitbuy:'အိမ်ရှင်ကို စောင့်နေသည် - တိုကင် {0} ဝယ်ရန်',waitcash:'အိမ်ရှင်ကို စောင့်နေသည် - တိုကင် {0} ထုတ်ရန်',
 hostdesk:'အိမ်ရှင်စားပွဲ',qrlabel:'ဘဏ် QR ဓာတ်ပုံ',ratelabel:'တိုကင်တစ်ခုလျှင် ဘတ်',lenlabel:'ဒီလာတစ်ဦးလျှင် ပွဲစဉ်အရေအတွက်',save:'သိမ်းမည်',pass:'နောက်ကစားသမားကို ဒီလာပေးမည်',noreq:'စောင့်ဆိုင်းနေသော တောင်းဆိုမှု မရှိပါ။',wantsbuy:'{0} က တိုကင် {1} ဝယ်လိုသည် ({2} ဘတ်)',wantscash:'{0} က တိုကင် {1} ထုတ်လိုသည် ({2} ဘတ်)',recv:'ငွေလက်ခံရရှိပြီ',paidthem:'ငွေပေးပြီးပြီ',reject:'ငြင်းပယ်မည်',
@@ -165,7 +167,7 @@ dealerbet:'သင်သည် ဒီလာဖြစ်သည်။ အဆကိ�
 bankrow:'သင့်ဘဏ် - သင့်တိုကင် {1} အနက် {0}',bankph:'ဘဏ်ကန့်သတ်ချက်',setbank:'ဘဏ်သတ်မှတ်မည်',allin:'တိုကင်အားလုံးထည့်မည်',bankhelp:'သင့်ဒီလာအလှည့်အတွက် ဘဏ်ထဲထည့်သည့်တိုကင်ဖြစ်သည်။ ဘဏ်တွင်ရှိသည်ထက် ပိုမပေးနိုင်ပါ။',
 ev_result:'{0} - {1} (အဆ {2}) လောင်းကြေး {3}၊ ဒီလာ {4}',r_w:'နိုင်သည်',r_l:'ရှုံးသည်',r_d:'သရေ',ev_buyin:'ဝယ်ယူမှု - {0}',ev_cashout:'ငွေထုတ်မှု - {0}',ev_reversal:'ပြန်ရုပ်သိမ်းမှု - {0}',corrected:'{0} က ပြင်ဆင်သည်',
 n_capBank:'ဘဏ်ကန့်သတ်ချက်အရ လျှော့ပေးသည်',n_capPlayer:'ကစားသမားလက်ကျန်အရ လျှော့ပေးသည်',n_thbIn:'{0} ဘတ် လက်ခံရရှိသည်',n_thbOut:'{0} ဘတ် ပြန်ပေးသည်',n_revBy:'{0} က ပြန်ရုပ်သိမ်းသည်',
-e_nick:'နာမည်ပြောင် အရင်ထည့်ပါ။',e_code5:'အက္ခရာ ၅ လုံးပါ အခန်းကုဒ်ကို ထည့်ပါ။',e_restore:'ထိုအခန်းကို ပြန်ယူ၍ မရပါ။',e_inuse:'ဤအခန်းကို အခြား tab သို့မဟုတ် စက်တွင် ဖွင့်ထားပြီးဖြစ်သည်။',e_conn:'ချိတ်ဆက်မှုအမှား - {0}',e_room:'အခန်းမတွေ့ပါ။ ကုဒ်ကိုစစ်ပါ၊ အိမ်ရှင်က အခန်းဖွင့်ထားကြောင်းလည်း သေချာပါစေ။',e_disc:'အိမ်ရှင်နှင့် ချိတ်ဆက်မှု ပြတ်သွားသည်။ စာမျက်နှာကို ပြန်ဖွင့်ပြီး နာမည်ပြောင်တူဖြင့် ပြန်ဝင်ပါ။',e_taken:'ဤနာမည်ပြောင်ကို အခန်းထဲတွင် အသုံးပြုပြီးဖြစ်သည်။',e_nonick:'နာမည်ပြောင်ထည့်ပါ။',
+e_nick:'နာမည်ပြောင် အရင်ထည့်ပါ။',e_code5:'အက္ခရာ ၅ လုံးပါ အခန်းကုဒ်ကို ထည့်ပါ။',e_restore:'ထိုအခန်းကို ပြန်ယူ၍ မရပါ။',e_inuse:'ဤအခန်းကို အခြား tab သို့မဟုတ် စက်တွင် ဖွင့်ထားပြီးဖြစ်သည်။',e_conn:'ချိတ်ဆက်မှုအမှား - {0}',e_room:'အခန်းမတွေ့ပါ။ ကုဒ်ကိုစစ်ပါ၊ အိမ်ရှင်က ဤစာမျက်နှာကို ဖွင့်ထားပြီး ဖုန်းမျက်နှာပြင် ဖွင့်ထားကြောင်း သေချာပါစေ။',online:'အခန်းဖွင့်ထားသည် - သူငယ်ချင်းများ ဤကုဒ်ဖြင့် ဝင်နိုင်သည်',offline:'ပြန်ချိတ်နေသည်... ဤစာမျက်နှာကို ဖွင့်ထားပါ',e_disc:'အိမ်ရှင်နှင့် ချိတ်ဆက်မှု ပြတ်သွားသည်။ စာမျက်နှာကို ပြန်ဖွင့်ပြီး နာမည်ပြောင်တူဖြင့် ပြန်ဝင်ပါ။',e_taken:'ဤနာမည်ပြောင်ကို အခန်းထဲတွင် အသုံးပြုပြီးဖြစ်သည်။',e_nonick:'နာမည်ပြောင်ထည့်ပါ။',
 p_res:'ဤကစားသမားအတွက် ပြင်ဆင်သော ရလဒ် - w = ကစားသမားနိုင်၊ l = ကစားသမားရှုံး၊ d = သရေ',p_x:'အဆ - 1, 2, 3 သို့မဟုတ် 5 ဟု ရိုက်ပါ',edit:'ပြင်မည်'}
 };
 let LANG='en';
@@ -216,15 +218,30 @@ function startHost(c,name,saved){
   if(saved){S=saved.S;keys=saved.keys||{};qr=saved.qr||'';if(S.bank===undefined){S.bank=0;S.bset=false}}
   else{S={code:c,host:name,rate:10,roundLen:5,players:[{n:name,b:0}],di:0,rr:0,rn:1,bank:0,bset:false,bets:{},marks:{},reqs:[],log:[]}}
   fixBank();
-  peer=new Peer('ctoken-'+c);
-  peer.on('open',()=>{enter();bcast()});
-  peer.on('error',e=>{
-    if(e.type==='unavailable-id'&&!saved){peer.destroy();startHost(rcode(),name,null)}
-    else alert(e.type==='unavailable-id'?t('e_inuse'):t('e_conn',e.type))});
-  peer.on('connection',cn=>{
+  hostPeer(!!saved);
+}
+let ONLINE=false,WL=null,fails=0;
+function hostPeer(saved){
+  if(peer){try{peer.destroy()}catch(e){}}
+  const pr=peer=new Peer('ctoken-'+code);
+  const again=()=>setTimeout(()=>{if(peer===pr)hostPeer(saved)},3000);
+  pr.on('open',()=>{fails=0;ONLINE=true;enter();bcast();keepAwake()});
+  pr.on('disconnected',()=>{if(peer!==pr)return;ONLINE=false;render();setTimeout(()=>{if(peer===pr&&pr.disconnected&&!pr.destroyed)pr.reconnect()},1500)});
+  pr.on('error',e=>{
+    if(peer!==pr)return;
+    if(e.type==='unavailable-id'){
+      if(!saved&&!built){startHost(rcode(),me,null);return}
+      if(++fails<=5){ONLINE=false;render();again();return}
+      alert(t('e_inuse'));return}
+    ONLINE=false;render();
+    if(['network','server-error','socket-error','socket-closed','disconnected'].includes(e.type))again();
+    else alert(t('e_conn',e.type))});
+  pr.on('connection',cn=>{
     cn.on('data',m=>onMsg(cn,m));
     cn.on('close',()=>{if(cn.nm&&conns[cn.nm]===cn)delete conns[cn.nm]})});
 }
+async function keepAwake(){try{if(navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(isHost)keepAwake();if(peer&&peer.disconnected&&!peer.destroyed)peer.reconnect()});
 function save(){if(!isHost)return;try{localStorage.setItem('ct_host_'+code,JSON.stringify({S,keys,qr,me}))}catch(e){}}
 function bcast(){save();render();for(const n in conns)if(conns[n].open)conns[n].send({t:'state',s:S})}
 function onMsg(cn,m){
@@ -294,17 +311,23 @@ function join(c,name){
   code=c;me=name;isHost=false;
   const kk='ct_key_'+c+'_'+name;let key=null;
   try{key=localStorage.getItem(kk);if(!key){key=uid()+uid();localStorage.setItem(kk,key)}}catch(e){key=uid()+uid()}
-  peer=new Peer();
-  peer.on('open',()=>{
-    hostConn=peer.connect('ctoken-'+c,{reliable:true});
-    hostConn.on('open',()=>hostConn.send({t:'join',name,key}));
-    hostConn.on('data',m=>{
-      if(m.t==='state'){S=m.s;enter();render()}
+  peer=new Peer();let tries=0;
+  const go=()=>{
+    if(peer.destroyed)return;
+    if(peer.disconnected){peer.reconnect();setTimeout(go,1500);return}
+    const hc=hostConn=peer.connect('ctoken-'+c,{reliable:true});
+    hc.on('open',()=>{tries=0;ONLINE=true;hc.send({t:'join',name,key})});
+    hc.on('data',m=>{
+      if(m.t==='state'){S=m.s;ONLINE=true;enter();render()}
       else if(m.t==='qr'){qr=m.img;render()}
       else if(m.t==='ok'){me=m.name}
       else if(m.t==='err'){alert(t(m.c));location.reload()}});
-    hostConn.on('close',()=>{alert(t('e_disc'))})});
-  peer.on('error',e=>alert(e.type==='peer-unavailable'?t('e_room'):t('e_conn',e.type)));
+    hc.on('close',()=>{if(hostConn!==hc)return;ONLINE=false;if(built){render();setTimeout(go,2500)}else alert(t('e_disc'))})};
+  peer.on('open',go);
+  peer.on('disconnected',()=>{ONLINE=false;if(built)render();setTimeout(()=>{if(!peer.destroyed&&peer.disconnected)peer.reconnect()},1500)});
+  peer.on('error',e=>{
+    if(e.type==='peer-unavailable'){if(++tries<4)setTimeout(go,2000);else if(built){render();setTimeout(go,4000)}else alert(t('e_room'))}
+    else alert(t('e_conn',e.type))});
 }
 function send(m){if(isHost)act(me,m);else if(hostConn&&hostConn.open)hostConn.send(m)}
 
@@ -344,7 +367,7 @@ function enter(){
 function render(){
   if(!S||!built)return;
   const p=P(me)||{b:0},dl=dealer(),isD=dl===me,marked=Object.keys(S.marks).length>0;
-  $('hdr').innerHTML=`<div class="rm">${esc(t('room',S.code))}</div><div class="who">${esc(me)} <span class="b">${p.b} ${t('tokens')}</span> ${isD?`<span class="b p">${t('dealer')}</span> `:''}${isHost?`<span class="b p">${t('hostbank')}</span>`:''}</div><div class="sub">${esc(t('share',S.code,S.rate))}</div>`;
+  $('hdr').innerHTML=`<div class="rm">${esc(t('room',S.code))}</div><div class="who">${esc(me)} <span class="b">${p.b} ${t('tokens')}</span> ${isD?`<span class="b p">${t('dealer')}</span> `:''}${isHost?`<span class="b p">${t('hostbank')}</span>`:''}</div><div class="sub">${esc(t('share',S.code,S.rate))}</div>${(isHost||!ONLINE)?`<div class="sub" style="color:${ONLINE?'#8dffb8':'#ffa595'}">${esc(t(ONLINE?'online':'offline'))}</div>`:''}`;
   $('qrbox').innerHTML=qr?`<img class="qr" src="${qr}" alt="QR">`:`<div class="mu">${t('noqr')}</div>`;
   updThb();
   $('mine').innerHTML=S.reqs.filter(r=>r.n===me).map(r=>`<div class="mu">${esc(t(r.ty==='buy'?'waitbuy':'waitcash',r.tok))}</div>`).join('');
