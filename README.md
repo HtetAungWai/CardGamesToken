@@ -2,6 +2,10 @@
 
 A token bank and dealer rotation for card games with friends. Runs in the browser with no backend and no build step. Real money moves between people's bank apps, and this app keeps track of the tokens.
 
+**Live app: [htetaungwai.github.io/CardGamesToken](https://htetaungwai.github.io/CardGamesToken/)**
+
+Built with plain HTML, CSS and JavaScript in a single `index.html`, using [PeerJS](https://peerjs.com/) for browser-to-browser connections.
+
 ## The idea
 
 - One person is the **host**. The host is also the **bank**: they hold the real money and the QR code.
@@ -114,4 +118,4 @@ This message means the host's page isn't connected to the connection service rig
 
 1. Put `index.html` and this README in the repository root.
 2. In the repository, open Settings, then Pages, and choose "Deploy from a branch". Pick `main` and `/ (root)`.
-3. After a minute or two, open `https://<username>.github.io/<repo>/` and share that link with your friends.
+3. After a minute or two, open `https://<username>.github.io/<repo>/` (for this repo: https://htetaungwai.github.io/CardGamesToken/) and share that link with your friends.
